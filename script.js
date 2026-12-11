@@ -11,7 +11,8 @@ let canvasHeight = canvas.offsetHeight;
 let canvasWidth = canvas.offsetWidth;
 console.log(`${canvasWidth}x${canvasHeight}`);
 
-const offsetMut = 20;
+const offsetC = 20;
+const offsetMut = offsetC * 2;
 
 let randOffset = Math.floor(Math.random() * offsetMut);
 console.log(randOffset);
@@ -28,14 +29,10 @@ canvas.addEventListener("mousemove", (e) => {
 
   // hit detection logic
   if (
-    // mouseY >= btnX - 10 &&
-    // mouseX >= btnY - 10 &&
-    // mouseY <= btnX + btnHeight + 10 &&
-    // mouseX <= btnY + btnWidth + 10
-    mouseY >= btnX + randOffset &&
-    mouseX >= btnY + randOffset &&
-    mouseY <= btnX + btnHeight - randOffset &&
-    mouseX <= btnY + btnWidth - randOffset
+    mouseY >= btnX + (offsetC - randOffset) &&
+    mouseX >= btnY + (offsetC - randOffset) &&
+    mouseY <= btnX + btnHeight + (offsetC - randOffset) &&
+    mouseX <= btnY + btnWidth + (offsetC - randOffset)
   ) {
     randOffset = Math.floor(Math.random() * offsetMut);
     console.log(randOffset);
