@@ -1,5 +1,13 @@
 const canvas = document.getElementById("canvas");
 const btn = document.getElementById("action-button");
+const scoreEle = document.getElementById("score");
+
+let score = 0;
+scoreEle.innerText = score;
+
+let winHeight = window.innerHeight;
+let canvasTop = canvas.offsetTop;
+canvas.style.height = `${winHeight - canvasTop}px`;
 
 btn.style.left = "300px";
 btn.style.top = "300px";
@@ -39,12 +47,18 @@ canvas.addEventListener("mousemove", (e) => {
     btn.style.display = "none";
     let randX = Math.floor(Math.random() * (canvasWidth - btnWidth));
     let randY = Math.floor(Math.random() * (canvasHeight - btnHeight));
+    if (randY < canvasTop) randY = canvasTop;
     btn.style.left = `${randX}px`;
     btn.style.top = `${randY}px`;
     btn.style.display = "block";
   }
+
+  // console.log(window.innerHeight);
+  // console.log(canvas.offsetTop);
 });
 
 btn.addEventListener("click", () => {
   console.log("clicked!");
+  score++;
+  scoreEle.innerText = score;
 });

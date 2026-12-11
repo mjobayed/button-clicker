@@ -5,11 +5,21 @@
   padding: 0;
   box-sizing: border-box;
 }
+body {
+  background: #0a0b1c;
+  color: white;
+}
+
+.scoreboard {
+  padding: 1rem;
+}
 
 .canvas {
+  /*   position: relative; */
   background-color: #3b3b3b;
   height: 100vh;
   width: 100vw;
+  border: 1px solid red;
 }
 
 .action-button {
