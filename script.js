@@ -6,7 +6,7 @@ const timeEle = document.getElementById("time");
 let score = 0;
 scoreEle.innerText = score;
 
-let time = 0;
+let time = 4;
 timeEle.innerText = time;
 
 let winHeight = window.innerHeight;
@@ -62,3 +62,14 @@ btn.addEventListener("click", () => {
   scoreEle.innerText = score;
   moveBtn();
 });
+
+// Timer loop
+let timerID = setInterval(() => {
+  if (time == 0) {
+    clearInterval(timerID);
+    canvas.style.display = "none";
+  } else {
+    time--;
+    timeEle.innerText = time;
+  }
+}, 1000);
