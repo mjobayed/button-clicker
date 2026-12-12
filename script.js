@@ -17,13 +17,11 @@ btn.style.top = "300px";
 
 let canvasHeight = canvas.offsetHeight;
 let canvasWidth = canvas.offsetWidth;
-console.log(`${canvasWidth}x${canvasHeight}`);
 
 const offsetC = 20;
 const offsetMut = offsetC * 2;
 
 let randOffset = Math.floor(Math.random() * offsetMut);
-console.log(randOffset);
 
 let btnHeight = btn.offsetHeight;
 let btnWidth = btn.offsetWidth;
@@ -34,7 +32,6 @@ const moveBtn = () => {
   if (randY < canvasTop) randY = canvasTop;
   btn.style.left = `${randX}px`;
   btn.style.top = `${randY}px`;
-  btn.style.display = "block";
 };
 
 canvas.addEventListener("mousemove", (e) => {
@@ -52,14 +49,11 @@ canvas.addEventListener("mousemove", (e) => {
     mouseX <= btnY + btnWidth + (offsetC - randOffset)
   ) {
     randOffset = Math.floor(Math.random() * offsetMut);
-    console.log(randOffset);
-    btn.style.display = "none";
     moveBtn();
   }
 });
 
 btn.addEventListener("click", () => {
-  console.log("clicked!");
   score++;
   scoreEle.innerText = score;
   moveBtn();
