@@ -1,9 +1,13 @@
 const canvas = document.getElementById("canvas");
 const btn = document.getElementById("action-button");
 const scoreEle = document.getElementById("score");
+const timeEle = document.getElementById("time");
 
 let score = 0;
 scoreEle.innerText = score;
+
+let time = 0;
+timeEle.innerText = time;
 
 let winHeight = window.innerHeight;
 let canvasTop = canvas.offsetTop;

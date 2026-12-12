@@ -10,7 +10,8 @@ body {
   color: white;
 }
 
-.scoreboard {
+.scoreboard,
+.timeboard {
   padding: 1rem;
 }
 
@@ -37,4 +38,9 @@ body {
 
 .action-button:hover {
   background: #2f3583;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
 }
