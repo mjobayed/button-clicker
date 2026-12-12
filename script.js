@@ -1,13 +1,16 @@
 const canvas = document.getElementById("canvas");
 const btn = document.getElementById("action-button");
+const startBtn = document.getElementById("start-button");
 const scoreEle = document.getElementById("score");
 const timeEle = document.getElementById("time");
 
 let score = 0;
 scoreEle.innerText = score;
 
-let time = 4;
+let time = 60;
 timeEle.innerText = time;
+
+canvas.style.display = "none";
 
 let winHeight = window.innerHeight;
 let canvasTop = canvas.offsetTop;
@@ -42,15 +45,15 @@ canvas.addEventListener("mousemove", (e) => {
   let mouseX = `${e.pageX}`;
   let mouseY = `${e.pageY}`;
 
-  let btnX = Number(btn.style.top.replace("px", ""));
-  let btnY = Number(btn.style.left.replace("px", ""));
+  let btnY = Number(btn.style.top.replace("px", ""));
+  let btnX = Number(btn.style.left.replace("px", ""));
 
   // hit detection logic
   if (
-    mouseY >= btnX + (offsetC - randOffset) &&
-    mouseX >= btnY + (offsetC - randOffset) &&
-    mouseY <= btnX + btnHeight + (offsetC - randOffset) &&
-    mouseX <= btnY + btnWidth + (offsetC - randOffset)
+    mouseY >= btnY + (offsetC - randOffset) &&
+    mouseX >= btnX + (offsetC - randOffset) &&
+    mouseY <= btnY + btnHeight + (offsetC - randOffset) &&
+    mouseX <= btnX + btnWidth + (offsetC - randOffset)
   ) {
     randOffset = Math.floor(Math.random() * offsetMut);
     moveBtn();
@@ -63,13 +66,30 @@ btn.addEventListener("click", () => {
   moveBtn();
 });
 
-// Timer loop
-let timerID = setInterval(() => {
-  if (time == 0) {
-    clearInterval(timerID);
-    canvas.style.display = "none";
-  } else {
-    time--;
-    timeEle.innerText = time;
-  }
-}, 1000);
+startBtn.addEventListener("click", () => {
+  startBtn.style.display = "none";
+  time = 60;
+  timeEle.innerText = time;
+  canvas.style.display = "block";
+  winHeight = window.innerHeight;
+  canvasTop = canvas.offsetTop;
+  canvas.style.height = `${winHeight - canvasTop}px`;
+
+  canvasHeight = canvas.offsetHeight;
+  canvasWidth = canvas.offsetWidth;
+
+  btnHeight = btn.offsetHeight;
+  btnWidth = btn.offsetWidth;
+
+  // Timer loop
+  let timerID = setInterval(() => {
+    if (time == 0) {
+      clearInterval(timerID);
+      canvas.style.display = "none";
+      startBtn.style.display = "block";
+    } else {
+      time--;
+      timeEle.innerText = time;
+    }
+  }, 1000);
+});
