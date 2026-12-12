@@ -25,15 +25,24 @@ const offsetMut = offsetC * 2;
 let randOffset = Math.floor(Math.random() * offsetMut);
 console.log(randOffset);
 
+let btnHeight = btn.offsetHeight;
+let btnWidth = btn.offsetWidth;
+
+const moveBtn = () => {
+  let randX = Math.floor(Math.random() * (canvasWidth - btnWidth));
+  let randY = Math.floor(Math.random() * (canvasHeight - btnHeight));
+  if (randY < canvasTop) randY = canvasTop;
+  btn.style.left = `${randX}px`;
+  btn.style.top = `${randY}px`;
+  btn.style.display = "block";
+};
+
 canvas.addEventListener("mousemove", (e) => {
   let mouseX = `${e.pageX}`;
   let mouseY = `${e.pageY}`;
 
   let btnX = Number(btn.style.top.replace("px", ""));
   let btnY = Number(btn.style.left.replace("px", ""));
-
-  let btnHeight = btn.offsetHeight;
-  let btnWidth = btn.offsetWidth;
 
   // hit detection logic
   if (
@@ -45,20 +54,13 @@ canvas.addEventListener("mousemove", (e) => {
     randOffset = Math.floor(Math.random() * offsetMut);
     console.log(randOffset);
     btn.style.display = "none";
-    let randX = Math.floor(Math.random() * (canvasWidth - btnWidth));
-    let randY = Math.floor(Math.random() * (canvasHeight - btnHeight));
-    if (randY < canvasTop) randY = canvasTop;
-    btn.style.left = `${randX}px`;
-    btn.style.top = `${randY}px`;
-    btn.style.display = "block";
+    moveBtn();
   }
-
-  // console.log(window.innerHeight);
-  // console.log(canvas.offsetTop);
 });
 
 btn.addEventListener("click", () => {
   console.log("clicked!");
   score++;
   scoreEle.innerText = score;
+  moveBtn();
 });
