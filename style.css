@@ -44,3 +44,19 @@ body {
   display: flex;
   justify-content: space-between;
 }
+
+.start-button {
+  margin: 1rem;
+  font-size: 1.3rem;
+  padding: 0 1rem;
+  border: none;
+  color: white;
+  background: #234b75;
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+.start-button:hover {
+  background: #17324d;
+  cursor: pointer;
+}
