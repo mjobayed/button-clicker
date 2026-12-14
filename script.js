@@ -37,6 +37,7 @@ const moveBtn = () => {
   let randX = Math.floor(Math.random() * (canvasWidth - btnWidth));
   let randY = Math.floor(Math.random() * (canvasHeight - btnHeight));
   if (randY < canvasTop) randY = canvasTop;
+  if (randX > canvasWidth) randX = randX - btnWidth;
   btn.style.left = `${randX}px`;
   btn.style.top = `${randY}px`;
 };
