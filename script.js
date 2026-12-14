@@ -20,7 +20,7 @@ const startGame = () => {
   score = 0;
   scoreEle.innerText = score;
 
-  time = 10;
+  time = 60;
   timeEle.innerText = time;
 };
 
