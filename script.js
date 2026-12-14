@@ -4,34 +4,30 @@ const startBtn = document.getElementById("start-button");
 const scoreEle = document.getElementById("score");
 const timeEle = document.getElementById("time");
 
-let score = 0;
-scoreEle.innerText = score;
-
-let time = 20;
-timeEle.innerText = time;
-
-canvas.style.display = "none";
+let score, time, canvasHeight, canvasWidth, btnHeight, btnWidth;
 
 let winHeight = window.innerHeight;
 let canvasTop = canvas.offsetTop;
 canvas.style.height = `${winHeight - canvasTop}px`;
 
+canvas.style.display = "none";
+
 btn.style.left = "100px";
 btn.style.top = "100px";
 
-// console.log(btn.offsetHeight);
-// console.log(typeof Number(btn.style.height.replace("px", "")));
+const startGame = () => {
+  console.log("Running startGame function");
+  score = 0;
+  scoreEle.innerText = score;
 
-let canvasHeight = canvas.offsetHeight;
-let canvasWidth = canvas.offsetWidth;
+  time = 10;
+  timeEle.innerText = time;
+};
 
 const offsetC = 20;
 const offsetMut = offsetC * 2;
 
 let randOffset = Math.floor(Math.random() * offsetMut);
-
-let btnHeight = btn.offsetHeight;
-let btnWidth = btn.offsetWidth;
 
 const moveBtn = () => {
   let randX = Math.floor(Math.random() * (canvasWidth - btnWidth));
@@ -68,15 +64,10 @@ btn.addEventListener("click", () => {
 });
 
 startBtn.addEventListener("click", () => {
-  score = 0;
-  scoreEle.innerText = score;
+  startGame();
+
   startBtn.style.display = "none";
-  time = 20;
-  timeEle.innerText = time;
   canvas.style.display = "block";
-  winHeight = window.innerHeight;
-  canvasTop = canvas.offsetTop;
-  canvas.style.height = `${winHeight - canvasTop}px`;
 
   canvasHeight = canvas.offsetHeight;
   canvasWidth = canvas.offsetWidth;
@@ -96,3 +87,5 @@ startBtn.addEventListener("click", () => {
     }
   }, 1000);
 });
+
+startGame();
