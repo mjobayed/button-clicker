@@ -7,7 +7,7 @@ const timeEle = document.getElementById("time");
 let score = 0;
 scoreEle.innerText = score;
 
-let time = 60;
+let time = 20;
 timeEle.innerText = time;
 
 canvas.style.display = "none";
@@ -16,8 +16,8 @@ let winHeight = window.innerHeight;
 let canvasTop = canvas.offsetTop;
 canvas.style.height = `${winHeight - canvasTop}px`;
 
-btn.style.left = "300px";
-btn.style.top = "300px";
+btn.style.left = "100px";
+btn.style.top = "100px";
 
 // console.log(btn.offsetHeight);
 // console.log(typeof Number(btn.style.height.replace("px", "")));
@@ -68,8 +68,10 @@ btn.addEventListener("click", () => {
 });
 
 startBtn.addEventListener("click", () => {
+  score = 0;
+  scoreEle.innerText = score;
   startBtn.style.display = "none";
-  time = 60;
+  time = 20;
   timeEle.innerText = time;
   canvas.style.display = "block";
   winHeight = window.innerHeight;
