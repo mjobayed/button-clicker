@@ -16,7 +16,6 @@ btn.style.left = "100px";
 btn.style.top = "100px";
 
 const startGame = () => {
-  console.log("Running startGame function");
   score = 0;
   scoreEle.innerText = score;
 
